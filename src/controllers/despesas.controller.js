@@ -1,4 +1,3 @@
-// src/controllers/despesas.controller.js
 const despesas_models = require("../models/despesas.model");
 
 const despesas_controler = {
@@ -11,6 +10,36 @@ const despesas_controler = {
       return res.status(500).json({ erro: "ERRO INTERNO DO SERVIDOR" });
     }
   },
+
+  async criar_despesas(req, res){
+    try{
+      const despesa = await despesas_models.criar_despesas(req.body)
+      return res.status(201).json({ sucesso: "DESPESA FOI CRIADA", despesa})
+    }catch (error){
+      console.error("ERRO A CRIAR DESPESA", error)
+      return res.status(500).json({ erro:"ERRO A CRIAR A DESPESA" })
+    }
+  },
+
+  async deletar_despesas(req, res){
+    const despesas_id = Number(req.params.id)
+      if(!Number.isInteger(despesas_id) || despesas_id <= 0){
+        return res.status(400).json({ erro: "ID INVALIDO"})
+      }
+    try{
+        const deletar = await despesas_models.deletar_despesas(despesas_id)
+        if(!deletar){
+          return res.status(404).json({ erro: "DESPESA N ENCONTRADA" })
+        }
+
+        return res.json({ sucesso: "DESPESA DELETADA", despesa: deletar })
+    }catch(error){
+      console.error(error)
+      return res.status(500).json({ error: "ERRO INTERNO NO SERVIDOR"})
+    }
+  },
+
+  async atualziar_despesas(res, req){}
 };
 
 module.exports = despesas_controler;

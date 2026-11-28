@@ -1,4 +1,4 @@
-// src/models/despesas.model.js
+const { rows } = require("pg/lib/defaults");
 const { pool } = require("../database/db");
 
 const despesas_models = {
@@ -6,6 +6,38 @@ const despesas_models = {
     const resultado = await pool.query("SELECT * FROM despesas ORDER BY id DESC");
     return resultado.rows;
   },
-};
+  async criar_despesas({ descricao, valor, icone }) {
+    try {
+      const resultados = await pool.query(`
+      insert into despesas(
+      descricao, 
+      valor,
+      icone
+      )
+    values($1, $2, $3)
+    RETURNING *`,
+        [descricao, valor, icone]
+      )
+      return resultados.rows[0]
+    } catch (error) {
+      console.error("ERRO AO CRIAR DESPESA", error)
+      throw error
+    }
+  },
+  async deletar_despesas(despesas_id){
+    try{
+      const resultados = await pool.query(
+        `DELETE FROM despesas
+         where id = $1
+         RETURNING *`,
+      [despesas_id]
+      )
+      return resultados.rows[0]
+    }catch (error){
+      console.error("ERRROR AO DELETAR DESPESA", error)
+      throw error
+    } 
+  },
 
+}
 module.exports = despesas_models;
