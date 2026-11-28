@@ -1,0 +1,8 @@
+// src/router/despesas.route.js
+const express = require("express");
+const router = express.Router();
+const despesas_controller = require("../controllers/despesas.controller");
+
+router.get("/despesas", despesas_controller.listar_despesas);
+
+module.exports = router;
