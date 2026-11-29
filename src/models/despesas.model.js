@@ -14,13 +14,13 @@ const despesas_models = {
     try {
       const resultados = await pool.query(`
       insert into despesas(
+      icone,
       descricao, 
-      valor,
-      icone
+      valor
       )
     values($1, $2, $3)
     RETURNING *`,
-        [descricao, valor, icone]
+        [ icone, descricao, valor ]
       )
       return resultados.rows[0]
     } catch (error) {
@@ -48,12 +48,12 @@ const despesas_models = {
       const resultados = await pool.query(
         ` update despesas 
           set 
-            descricao = COALESCE($1, descricao),
-            valor = COALESCE($2, valor),
-            icone = COALESCE($3, icone)
+            icone = COALESCE($1, icone),
+            descricao = COALESCE($2, descricao),
+            valor = COALESCE($3, valor)
           where id = $4
           RETURNING *`,
-          [despesas_id, valor, icone, descricao]
+          [ icone, descricao, valor, despesas_id ]
       )
       return resultados.rows[0]
     } catch (error) {
