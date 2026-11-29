@@ -6,6 +6,10 @@ const despesas_models = {
     const resultado = await pool.query("SELECT * FROM despesas ORDER BY id DESC");
     return resultado.rows;
   },
+  async listar_despesas_id(despesa_id){
+    const resultado = await pool.query(`SELECT * FROM despesas where id = $1`,[despesa_id])
+    return resultado.rows[0]
+  },
   async criar_despesas({ descricao, valor, icone }) {
     try {
       const resultados = await pool.query(`

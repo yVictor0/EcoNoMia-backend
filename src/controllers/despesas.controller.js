@@ -11,6 +11,23 @@ const despesas_controler = {
     }
   },
 
+  async listar_despesas_id(req, res){
+    const despesas_id = Number(req.params.id)
+    if(!Number.isInteger(despesas_id)|| despesas_id <= 0){
+      return res.status(400).json({ erro: "ID INVALIDO" })
+    }
+    try{
+      const despesas = await despesas_models.listar_despesas_id(despesas_id)
+      if(!despesas){
+        return res.status(404).json({ erro: "DESPESA N ENCONTRADA" })
+      }
+      return res.status(200).json({ sucesso:"DESPESA ENCONTRADA!", despesas: despesas })
+    }catch(error){
+      console.error(error)
+      return res.status(500).json({ erro: "ERRO INTERNO DO SERVIDOR" })
+    }
+  },
+
   async criar_despesas(req, res){
     try{
       const despesa = await despesas_models.criar_despesas(req.body)
