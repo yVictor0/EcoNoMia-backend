@@ -1,6 +1,6 @@
 const despesas_models = require("../models/despesas.model");
 
-const despesas_controler = {
+const despesas_controller = {
   async listar_despesas(req, res) {
     try {
       const despesas = await despesas_models.listar_despesas();
@@ -75,4 +75,4 @@ const despesas_controler = {
   },
 };
 
-module.exports = despesas_controler;
+module.exports = despesas_controller;
