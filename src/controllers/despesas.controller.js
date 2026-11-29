@@ -39,7 +39,23 @@ const despesas_controler = {
     }
   },
 
-  async atualziar_despesas(res, req){}
+  async atualizar_despesas(req, res){
+    const despesas_id = Number(req.params.id)
+    if(!despesas_id){
+      return res.status(400).json({ erro: "ID INVALIDO" })
+    }
+    try{
+      const atualizar = await despesas_models.atualizar_despesas(despesas_id, req.body)
+
+      if(!atualizar){
+        return res.status(404).json({ erro: "DESPESA N ENCONTRADA" })
+      }
+
+      return res.json({ sucesso: "DESPESA ATUALIZADA", despesa: atualizar })
+    }catch(error){
+      console.error(error)
+      return res.status(500).json({ error: "ERRO INTERNO DO SERVER"})    }
+  },
 };
 
 module.exports = despesas_controler;

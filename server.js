@@ -1,15 +1,8 @@
-require('dotenv').config();
+const app = require("./app")
+const pool  = require("./src/database/db")
 
-const express = require('express');
-const despesas_route = require('./src/router/despesas.route');
-
-const server = express();
 const porta = process.env.PORT || 3000;
 
-server.use(express.json());
-
-server.use('/', despesas_route);
-
-server.listen(porta, () => {
+app.listen(porta, () => {
     console.log(`SERVER LIGADO, ENTRE EM >> http://localhost:${porta} <<`);
 });

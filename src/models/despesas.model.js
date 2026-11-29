@@ -1,4 +1,4 @@
-const { rows } = require("pg/lib/defaults");
+const { atualizar_despesas } = require("../controllers/despesas.controller");
 const { pool } = require("../database/db");
 
 const despesas_models = {
@@ -24,19 +24,37 @@ const despesas_models = {
       throw error
     }
   },
-  async deletar_despesas(despesas_id){
-    try{
+  async deletar_despesas(despesas_id) {
+    try {
       const resultados = await pool.query(
         `DELETE FROM despesas
          where id = $1
          RETURNING *`,
-      [despesas_id]
+        [despesas_id]
       )
       return resultados.rows[0]
-    }catch (error){
+    } catch (error) {
       console.error("ERRROR AO DELETAR DESPESA", error)
       throw error
-    } 
+    }
+  },
+
+  async atualizar_despesas(despesas_id, {descricao, valor, icone}) {
+    try {
+      const resultados = await pool.query(
+        ` update despesas 
+          set 
+            descricao = COALESCE($1, descricao),
+            valor = COALESCE($2, valor),
+            icone = COALESCE($3, icone)
+          where id = $4
+          RETURNING *`,
+          [despesas_id, valor, icone, descricao]
+      )
+      return resultados.rows[0]
+    } catch (error) {
+      throw error
+    }
   },
 
 }
