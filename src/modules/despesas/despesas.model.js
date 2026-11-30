@@ -47,7 +47,7 @@ const despesas_models = {
       )
       return resultados.rows[0]
     } catch (error) {
-      console.error("ERRROR AO DELETAR DESPESA", error)
+      console.error("ERROR AO DELETAR DESPESA", error)
       throw error
     }
   },

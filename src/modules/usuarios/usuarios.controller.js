@@ -18,7 +18,7 @@ const usuarios_controller = {
         try{
             const usuarios = await usuarios_models.listar_usuarios_id(usuarios_id)
             if(!usuarios){
-                return res.status(404).json({ erro: "USUARIO N ENCONTRADO" })
+                return res.status(404).json({ erro: "USUARIO NÃO ENCONTRADO" })
             }
             return res.status(200).json({ sucesso: "USUARIOS ENCONTRADO!", usuarios: usuarios })
         }catch(error){

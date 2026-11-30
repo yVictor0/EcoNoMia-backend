@@ -19,7 +19,7 @@ const despesas_controller = {
     try{
       const despesas = await despesas_models.listar_despesas_id(despesas_id)
       if(!despesas){
-        return res.status(404).json({ erro: "DESPESA N ENCONTRADA" })
+        return res.status(404).json({ erro: "DESPESA NÃO ENCONTRADA" })
       }
       return res.status(200).json({ sucesso:"DESPESA ENCONTRADA!", despesas: despesas })
     }catch(error){
@@ -33,7 +33,7 @@ const despesas_controller = {
       const despesa = await despesas_models.criar_despesas(req.body)
       return res.status(201).json({ sucesso: "DESPESA FOI CRIADA", despesa})
     }catch (error){
-      console.error("ERRO A CRIAR DESPESA", error)
+      console.error("ERRO AO CRIAR DESPESA", error)
       return res.status(500).json({ erro:"ERRO INTERNO DO SERVIDOR" })
     }
   },
@@ -46,7 +46,7 @@ const despesas_controller = {
     try{
         const deletar = await despesas_models.deletar_despesas(despesas_id)
         if(!deletar){
-          return res.status(404).json({ erro: "DESPESA N ENCONTRADA" })
+          return res.status(404).json({ erro: "DESPESA NÃO ENCONTRADA" })
         }
 
         return res.json({ sucesso: "DESPESA DELETADA", despesa: deletar })
@@ -65,7 +65,7 @@ const despesas_controller = {
       const atualizar = await despesas_models.atualizar_despesas(despesas_id, req.body)
 
       if(!atualizar){
-        return res.status(404).json({ erro: "DESPESA N ENCONTRADA" })
+        return res.status(404).json({ erro: "DESPESA NÃO ENCONTRADA" })
       }
 
       return res.json({ sucesso: "DESPESA ATUALIZADA", despesa: atualizar })
