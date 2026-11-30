@@ -1,6 +1,6 @@
 const express = require("express")
 const router = express.Router()
-const usuarios_controller = require("../controllers/usuarios.controller")
+const usuarios_controller = require("./usuarios.controller")
 
 
 router.get("/", usuarios_controller.listar_usuarios)

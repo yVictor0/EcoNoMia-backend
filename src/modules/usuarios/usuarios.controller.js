@@ -1,4 +1,4 @@
-const usuarios_models = require("../models/usuarios.model")
+const usuarios_models = require("./usuarios.model")
 
 const usuarios_controller = {
     async listar_usuarios(req, res){

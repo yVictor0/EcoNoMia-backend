@@ -1,4 +1,4 @@
-const { pool } = require("../database/db");
+const { pool } = require("../../database/db");
 
 const despesas_models = {
   async listar_despesas() {

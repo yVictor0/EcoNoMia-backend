@@ -1,4 +1,4 @@
-const despesas_models = require("../models/despesas.model");
+const despesas_models = require("./despesas.model");
 
 const despesas_controller = {
   async listar_despesas(req, res) {

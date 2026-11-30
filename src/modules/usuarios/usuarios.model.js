@@ -1,4 +1,4 @@
-const { pool } = require("../database/db")
+const { pool } = require("../../database/db")
 
 const usuarios_models = {
     async listar_usuarios() {
