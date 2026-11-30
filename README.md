@@ -40,7 +40,6 @@ EcoNoMia-backend/
 │   │   └── criar_error.js      # Padronização de tratamento de erros
 │   ├── app.js                  # Configuração da aplicação Express e middlewares
 │   └── server.js               # Ponto de entrada e inicialização do servidor HTTP
-├── tests/                      # Testes unitários e de integração
-├── .env                        # Variáveis de ambiente locais (não versionado)
+├── tests/                      # Testes unitários e de integração                      # Variáveis de ambiente locais (não versionado)
 ├── .env.example                # Modelo de variáveis de ambiente necessárias
 └── package.json
