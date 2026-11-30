@@ -6,10 +6,12 @@ const { openAPIDocument } = require('./docs/openAPI');
 
 const usuarios_route = require('./modules/usuarios/usuarios.route');
 const despesas_route = require('./modules/despesas/despesas.route');
+const auth_route = require("./modules/auth/auth.route")
 
 const app = express();
 app.use(express.json());
 
+app.use("/auth",auth_route)
 app.use('/despesas', despesas_route);
 app.use('/usuarios', usuarios_route);
 

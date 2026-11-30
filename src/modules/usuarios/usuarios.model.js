@@ -37,6 +37,20 @@ const usuarios_models = {
             throw error;
         }
     },
+    async buscar_por_email(email){
+        try{
+            const resultado = await pool.query(
+            `select id, nome, email, senha_hash
+            from usuarios
+            where email = $1`,
+            [email]
+        )
+        return resultado.rows[0]
+        }catch(error){
+            console.error("ERRO AO PROCURAR EMAIL DE USUARIO", error)
+            throw error
+        }
+    },
 }
 
 module.exports = usuarios_models
