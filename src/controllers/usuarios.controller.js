@@ -28,7 +28,7 @@ const usuarios_controller = {
     },
     async criar_usuario(req, res){
         try{
-            const usuario = await usuarios_models.criarusuario(req.body)
+            const usuario = await usuarios_models.criar_usuario(req.body)
             return res.status(201).json({ sucesso: "USUARIO CRIADO", usuario })
         }catch(error){
             console.error("ERRO AO CRIAR USUARIO", error)
