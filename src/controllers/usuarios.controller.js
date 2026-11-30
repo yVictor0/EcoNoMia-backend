@@ -1,15 +1,40 @@
-const usuarios_model = require("../models/usuarios.model")
+const usuarios_models = require("../models/usuarios.model")
 
 const usuarios_controller = {
     async listar_usuarios(req, res){
         try{
-            const usuarios = await usuarios_model.listar_usuarios()
+            const usuarios = await usuarios_models.listar_usuarios()
             return res.json(usuarios)
         }catch(error){
             console.error("ERRO AO LISTAR USUARIOS", error)
             return res.status(500).json({ erro: "ERRO INTERNO DO SERVIDOR" })
         }
-    }
+    },
+    async listar_usuarios_id(req, res){
+        const usuarios_id = Number(req.params.id)
+        if(!Number.isInteger(usuarios_id)|| usuarios_id <= 0){
+            return res.status(400).json({ erro: "ID INVALIDO" })
+        }
+        try{
+            const usuarios = await usuarios_models.listar_usuarios_id(usuarios_id)
+            if(!usuarios){
+                return res.status(404).json({ erro: "USUARIO N ENCONTRADO" })
+            }
+            return res.status(200).json({ sucesso: "USUARIOS ENCONTRADO!", usuarios: usuarios })
+        }catch(error){
+            console.error(error)
+            return res.status(500).json({ erro: "ERRO INTERNO DO SERVIDOR" })
+        }
+    },
+    async criar_usuario(req, res){
+        try{
+            const usuario = await usuarios_models.criarusuario(req.body)
+            return res.status(201).json({ sucesso: "USUARIO CRIADO", usuario })
+        }catch(error){
+            console.error("ERRO AO CRIAR USUARIO", error)
+            return res.status(500).json({ erro: "ERRO INTERNO DO SERVIDOR" })
+        }
+    },
 }
 
 module.exports = usuarios_controller

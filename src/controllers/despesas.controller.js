@@ -34,7 +34,7 @@ const despesas_controller = {
       return res.status(201).json({ sucesso: "DESPESA FOI CRIADA", despesa})
     }catch (error){
       console.error("ERRO A CRIAR DESPESA", error)
-      return res.status(500).json({ erro:"ERRO A CRIAR A DESPESA" })
+      return res.status(500).json({ erro:"ERRO INTERNO DO SERVIDOR" })
     }
   },
 
