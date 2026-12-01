@@ -1,5 +1,7 @@
 const despesas_models = require("./despesas.model");
 
+const erro500 = "ERRO INTERNO DO SERVER"
+
 const despesas_controller = {
   async listar_despesas(req, res) {
     try {
@@ -7,7 +9,7 @@ const despesas_controller = {
       return res.json(despesas);
     } catch (error) {
       console.error("ERRO AO LISTAR DESPESAS:", error);
-      return res.status(500).json({ erro: "ERRO INTERNO DO SERVIDOR" });
+      return res.status(500).json({ erro: erro500 });
     }
   },
 
@@ -24,7 +26,7 @@ const despesas_controller = {
       return res.status(200).json({ sucesso: "DESPESA ENCONTRADA!", despesas: despesas })
     }catch(error){
       console.error(error)
-      return res.status(500).json({ erro: "ERRO INTERNO DO SERVIDOR" })
+      return res.status(500).json({ erro: erro500 })
     }
   },
 
@@ -38,10 +40,10 @@ const despesas_controller = {
         if(!usuario_despesa || usuario_despesa.length === 0){
           return res.status(404).json({ erro: "ESSE USUARIO N POSSUI DESPESA" })
         }
-        return res.status(200).json({ sucesso: "USUARIO ENCONTRADO",usuario_despesa : usuario_despesa  })
+        return res.status(200).json({ sucesso: "DESPESAS DO USUARIO",usuario_despesa : usuario_despesa  })
     }catch(error){
       console.error(error)
-      return res.status(500).json({ erro: "ERRO INTERNO DO SERVIDRO"})
+      return res.status(500).json({ erro: erro500  })
     }
   },
 
@@ -51,7 +53,7 @@ const despesas_controller = {
       return res.status(201).json({ sucesso: "DESPESA FOI CRIADA", despesa})
     }catch (error){
       console.error("ERRO AO CRIAR DESPESA", error)
-      return res.status(500).json({ erro:"ERRO INTERNO DO SERVIDOR" })
+      return res.status(500).json({ erro: erro500 })
     }
   },
 
@@ -69,7 +71,7 @@ const despesas_controller = {
         return res.json({ sucesso: "DESPESA DELETADA", despesa: deletar })
     }catch(error){
       console.error(error)
-      return res.status(500).json({ error: "ERRO INTERNO NO SERVIDOR"})
+      return res.status(500).json({ error: erro500 })
     }
   },
 
@@ -88,7 +90,7 @@ const despesas_controller = {
       return res.json({ sucesso: "DESPESA ATUALIZADA", despesa: atualizar })
     }catch(error){
       console.error(error)
-      return res.status(500).json({ error: "ERRO INTERNO DO SERVER"})    }
+      return res.status(500).json({ error: erro500 })    }
   },
 };
 
