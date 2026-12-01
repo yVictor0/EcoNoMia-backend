@@ -19,6 +19,22 @@ const despesas_models = {
       [despesa_id])
     return resultado.rows[0]
   },
+
+  async buscar_usuario_despesa(usuarios_id){
+    try{
+      const resultado = await pool.query(
+        `SELECT id, icone, descricao, valor, criado_em, usuarios_id
+         FROM despesas
+         WHERE usuarios_id = $1;`,
+        [usuarios_id]
+      )
+      return resultado.rows
+    }catch(error){
+      console.error("ERRO INTERNO DO SERVIDOR", error)
+      throw error
+    }
+  },
+
   async criar_despesas({ descricao, valor, icone }) {
     try {
       const resultados = await pool.query(`
