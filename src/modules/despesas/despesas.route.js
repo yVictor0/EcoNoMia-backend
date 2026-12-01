@@ -1,12 +1,13 @@
 const express = require("express");
 const router = express.Router();
 const despesas_controller = require("./despesas.controller");
+const autenticarToken = require("../../middlewares/autenticar");
 
 router.get("/", despesas_controller.listar_despesas);
 router.get("/:id", despesas_controller.listar_despesas_id)
 router.get("/usuario/:id", despesas_controller.buscar_usuario_despesa)
 
-router.post("/", despesas_controller.criar_despesas);
+router.post("/", autenticarToken, despesas_controller.criar_despesas);
 router.delete("/:id", despesas_controller.deletar_despesas)
 router.put("/:id", despesas_controller.atualizar_despesas)
 

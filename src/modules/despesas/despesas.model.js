@@ -35,17 +35,18 @@ const despesas_models = {
     }
   },
 
-  async criar_despesas({ descricao, valor, icone }) {
+  async criar_despesas({ descricao, valor, icone, usuarios_id }) {
     try {
       const resultados = await pool.query(`
       insert into despesas(
       icone,
       descricao, 
-      valor
+      valor,
+      usuarios_id
       )
-    values($1, $2, $3)
+    values($1, $2, $3, $4)
     RETURNING *`,
-        [ icone, descricao, valor ]
+        [ icone, descricao, valor, usuarios_id ]
       )
       return resultados.rows[0]
     } catch (error) {
