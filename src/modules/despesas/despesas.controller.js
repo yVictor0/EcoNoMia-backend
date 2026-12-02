@@ -35,7 +35,12 @@ const despesas_controller = {
       if(!Number.isInteger(usuarios_despesas) || usuarios_despesas <= 0){
         return res.status(400).json({ erro: "ID INVALIDO" })
       }
-    try{
+    try{  
+        const usuario_id_on = req.usuario?.id
+        if(!usuario_id_on){
+          return res.status(401).json({ erro: "USUARIO NÃO IDENTIFICADO" })
+        }
+
         const usuario_despesa = await despesas_models.buscar_usuario_despesa(usuarios_despesas);
         if(!usuario_despesa || usuario_despesa.length === 0){
           return res.status(404).json({ erro: "ESSE USUARIO N POSSUI DESPESA" })

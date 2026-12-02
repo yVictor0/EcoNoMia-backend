@@ -1,8 +1,10 @@
 const jwt = require("jsonwebtoken");
 
+const email_livre = ["yan@gmail.com"]
+
 function autenticarToken(req, res, next) {
   const authHeader = req.headers.authorization;
-  const token = authHeader && authHeader.split(" ")[1]; // pega o que vem depois de "Bearer "
+  const token = authHeader && authHeader.split(" ")[1]; 
 
   if (!token) {
     return res.status(401).json({ erro: "TOKEN NÃO FORNECIDO" });
@@ -10,11 +12,21 @@ function autenticarToken(req, res, next) {
 
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    req.usuario = payload; // ex: { id: 10, email: "..." }
+    req.usuario = payload; 
     return next();
   } catch (error) {
     return res.status(401).json({ erro: "TOKEN INVÁLIDO OU EXPIRADO" });
   }
 }
 
-module.exports = autenticarToken;
+function adm_on(req, res, next){
+    const eadm = req.usuario?.role === "admin"
+    const email_liberado = email_livre.includes(req.usuario?.email)
+
+    if(!eadm && !email_liberado){
+        return res.status(403).json({ erro: "ACESSO NEGADO" })
+    }
+    return next()
+}
+
+module.exports = { autenticarToken, adm_on };

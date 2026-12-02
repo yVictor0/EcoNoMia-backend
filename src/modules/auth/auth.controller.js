@@ -9,7 +9,7 @@ const auth_controller = {
       const { email, senha_hash } = req.body;
 
       if (!email || !senha_hash) {
-        throw Criar_Erro(400, "senha_hash E EMAIL É NECESSÁRIO");
+        throw Criar_Erro(400, "SENHA E EMAIL É NECESSÁRIO");
       }
 
       const usuario = await usuario_model.buscar_por_email(email);
@@ -21,7 +21,7 @@ const auth_controller = {
         throw criar_Erros(401, "DADOS INVALIDOS")
 
       const token = jwt.sign(
-        {id: usuario.id, nome: usuario.nome},
+        {id: usuario.id, nome: usuario.nome, email: usuario.email},
         process.env.JWT_SECRET,
         { expiresIn: '8h' }
       )
