@@ -14,9 +14,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.status(200).json({ status: "ok", service: "eco-no-mia-api" });
-});
+
 
 app.use("/auth", auth_route);
 app.use('/despesas', despesas_route);
