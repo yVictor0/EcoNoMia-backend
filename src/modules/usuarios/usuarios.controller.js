@@ -1,10 +1,24 @@
+require('dotenv').config();
+
 const usuarios_models = require("./usuarios.model")
+
+
+const email_livre = process.env.EMAIL_ADM;
 
 const usuarios_controller = {
     async listar_usuarios(req, res){
         try{
-            const usuarios = await usuarios_models.listar_usuarios()
-            return res.json(usuarios)
+            const { id, role, email } = req.usuario;
+            const acesso_livre = role === "dev" || role === "admin" || email_livre.includes(email);
+
+            if (acesso_livre) {
+                const usuarios = await usuarios_models.listar_usuarios()
+                return res.status(200).json({  sucesso: "USUARIOS ENCONTRADOS!", usuarios })
+            }
+            
+            const meu_usuario = await usuarios_models.listar_usuarios_id(id)
+            return res.status(200).json({  sucesso: "SEU USUARIO:", meu_usuario })
+            
         }catch(error){
             console.error("ERRO AO LISTAR USUARIOS", error)
             return res.status(500).json({ erro: "ERRO INTERNO DO SERVIDOR" })

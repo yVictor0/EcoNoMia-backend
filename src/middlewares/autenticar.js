@@ -1,6 +1,7 @@
+require('dotenv').config();
 const jwt = require("jsonwebtoken");
 
-const email_livre = ["yan@gmail.com"];
+const email_livre = process.env.EMAIL_ADM;
 
 function autenticarToken(req, res, next) {
   const authHeader = req.headers.authorization;
