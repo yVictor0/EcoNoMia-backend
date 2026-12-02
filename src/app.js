@@ -23,7 +23,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openAPIDocument));
 
 
 app.get("/", (req, res) => {
-  res.status(200).json({ api: "EcoNoMia" });
+  res.status(200).json({ "api": "EcoNoMia" });
 });
 
 
