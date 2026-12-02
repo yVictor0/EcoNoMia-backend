@@ -21,4 +21,10 @@ app.use('/despesas', despesas_route);
 app.use('/usuarios', usuarios_route);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openAPIDocument));
 
+
+app.get("/", (req, res) => {
+  res.status(200).json({ api: "EcoNoMia" });
+});
+
+
 module.exports = app;
